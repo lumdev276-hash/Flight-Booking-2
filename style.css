@@ -1,0 +1,628 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+/* صحح اسم العنصر */
+body {
+    background: #f5f9ff;
+    margin: 0;        /* إزالة أي هوامش افتراضية */
+    padding: 0;       /* إزالة أي padding افتراضي */
+    overflow-x: hidden; /* يمنع أي overflow أفقي */
+    box-sizing: border-box; /* يخلي كل العناصر تحتسب padding ضمن الحجم */
+}
+
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 25px;
+    background:#f5f9ff;
+    border: 1px solid #1687d3;
+    top: 0;
+}
+
+.logo{
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #1687d3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo span{
+    color: #1a1a1a;
+}
+
+
+.nav{
+    list-style: none; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    gap: 25px;
+    margin-left: 50px;
+    padding: 0;
+}
+
+nav a{
+    padding: 8px 15px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: 0.3s ease;
+    text-decoration: none;
+    color: #1687d3;
+    font-size: 18px;
+}
+
+.nav a:hover{
+    color: black;
+    padding: 10px 22px;
+    background: linear-gradient(135,#007bff,#1687d3);
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.25);
+    transition: 0.2s ease;
+}
+
+.nav-btn{
+    padding: 10px 22px;
+    background: linear-gradient(135,#007bff,#1687d3);
+    color: #1687d3;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.25);
+    transition: 0.2s ease;
+}
+
+.nav-btn:hover{
+    transform: translateY(-2px);
+    box-shadow:0 10px 20px rgba(0, 123, 255, 0.4); 
+}
+
+
+/* زر الهمبرجر */
+.hamburger {
+    display: none;
+    font-size: 28px;
+    color: #1687d3;
+    cursor: pointer;
+}
+
+
+/* ======================  موبايل  ====================== */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 15px;
+        position: relative;
+    }
+
+    /* إظهار زر الهمبرجر */
+    .hamburger {
+        display: block;
+        position: absolute;
+        right: 15px;
+        top: 10px;
+        z-index: 2000;
+    }
+
+    /* إخفاء القائمة */
+    .nav {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+        margin-left: 0;
+        background: #f5f9ff;
+        padding: 15px 0;
+        border-top: 1px solid #1687d3;
+    }
+
+    /* تظهر هنا */
+    .nav.active {
+        display: flex !important;
+    }
+
+    .nav a {
+        width: 100%;
+        text-align: center;
+        font-size: 16px;
+    }
+
+    /* إخفاء Sign In */
+    .nav-btn {
+        display: none;
+    }
+
+    .logo {
+        margin-bottom: 10px;
+    }
+}
+
+
+.hero{
+    height: 100vh;
+    background-image: url( hero\ 1.jpg  );
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.top-hero{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.min-hero{
+    text-align: center;
+    color: black;
+    width: 100%;   /* مهم جدا */
+}
+
+.min-hero h2{
+    font-size: 48px;
+    margin-bottom: 20px;
+} 
+.min-hero p{
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+.search-box{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 25px 30px;
+    border-radius: 15px;
+    width: 1100px;
+    margin: 0 auto;  /* يخلي البوكس في النص */
+    box-sizing: border-box;
+}
+
+
+.search-box input{
+    flex: 2;
+    min-width: 200px;
+    padding: 5px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+.search-box input[type="date"]{
+    flex: 1.5;
+    max-width: 220px;
+}
+.search-btn{
+       padding: 10px 22px;
+    background: linear-gradient(135,#007bff,#1687d3);
+    color: #1687d3;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.25);
+    transition: 0.2s ease;
+}
+.search-btn :hover{
+       transform: translateY(-2px);
+    box-shadow:0 10px 20px rgba(0, 123, 255, 0.4); ;
+}
+/* Hero Section Responsive */
+@media (max-width: 1024px) {
+    .min-hero h2 {
+        font-size: 36px;
+    }
+    .min-hero p {
+        font-size: 16px;
+    }
+    .search-box {
+        width: 90%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        height: auto; /* بدل 100vh عشان الموبايل */
+        padding: 50px 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .min-hero h2 {
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+    .min-hero p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .search-box {
+        flex-direction: column;
+        padding: 20px;
+        width: 100%;
+        max-width: 400px;
+        gap: 15px;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+    .search-box input[type="date"] {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .search-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+.why-us{
+    padding: 80px 40px;
+    background: #f5f9ff;
+    text-align: center;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+.why-us h2{
+    font-size: 42px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 60px;
+}
+.cards{
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    padding: 0 10px;
+}
+.card{
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+    padding: 25px;
+    width: 300px;
+    flex: 0 0 300px;
+    transition: 0.5s ease;
+    text-align: center;
+    flex-wrap: wrap;
+}
+.card:hover{
+     transform: translateY(-5px);
+    box-shadow:0 10px 20px rgba(0, 123, 255, 0.4); 
+}
+.card i{
+    font-size: 45px;
+    color: #e53935;
+    margin-bottom: 15px;
+}
+.card .solution i{
+    color: #00c853;
+}
+.card .problem h3{
+font-size: 20px;
+font-weight: 700;
+margin-bottom: 8px;
+color: #e53935;
+}
+.card.broblem p
+.card .solution p{
+    font-size: 15px;
+    color: #333;
+}
+.card.solution p{
+    color: #2a7d32;
+    font-weight: 600;
+}
+@media(max-width:900px){
+    .card{
+        width: 300px;
+        flex: 0 0 300px;
+    }
+}
+@media(max-width: 650px){
+    .cards{
+        flex-direction: column;
+        align-items: center;
+        gap: 25px;
+    }
+    .card{
+        width: 90%;
+        max-width: 350px;
+    }
+}
+.top-destination{
+    padding: 80px 40px;
+    background: #f5f9ff;
+    text-align: center;
+}
+.top-destination h2{
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 50px;
+    color: #1a1a1a;
+}
+.cards-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+.destination-card{
+    background: rgba(255, 255, 255, 0.20);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    transition: 0.3s ease;
+}
+.destination-card img{
+    width: 100%;
+    height: 350px;
+    border-radius: 15px;
+    margin-bottom: 50px;
+    object-fit: cover;
+}
+.destination-card h3{
+    font-size:22px ;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #333;
+}
+.destination-card p{
+    font-size: 16px;
+    margin-bottom: 20px;
+    color: #333;
+}
+.destination-btn{
+      padding: 10px 22px;
+    background: linear-gradient(135,#007bff,#1687d3);
+    color: #1687d3;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.25);
+    transition: 0.2s ease;
+    margin-bottom: 20px;
+}
+.destination-btn:hover{
+     transform: translateY(-2px);
+    box-shadow:0 10px 20px rgba(0, 123, 255, 0.4); ;
+    color: #03060a;
+    background-color: #bbcfdd;
+}
+.destination-card:hover{
+     transform: translateY(-2px);
+    box-shadow:0 10px 20px rgba(0, 123, 255, 0.4); ;
+}
+@media(max-width:1024px){
+    .cards-grid{
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .cards-grid{
+        grid-template-columns: 1fr;
+    }
+}
+.testimonials{
+    padding: 70px 40px;
+    text-align: center;
+}
+.testimonials h2{
+    font-size: 40px;
+    margin-bottom: 40px;
+    font-weight: 800;
+    color: #1a1a1a;
+}
+.testimonials-row{
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+    flex-wrap: nowrap;
+}
+.t-box{
+    width: 300px;
+    height: 200px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+}
+.t-box:hover{
+     transform: translateY(-2px);
+    box-shadow:0 10px 20px rgba(0, 123, 255, 0.4); ;
+}
+.client-info{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.client-info img{
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.client-text h3{
+font-size: 18px;
+margin: 0;
+font-weight: 700;
+}
+.stars i{
+    color: #f1c40f;
+    font-size: 16px;
+}
+.review{
+    margin-top: 15px;
+    font-size: 15px;
+    color: #333;
+    line-height: 1.5;
+}
+@media(max-width:900px){
+     .testimonials-row{
+        flex-wrap: wrap;
+    }
+    .t-box{
+        width: 48%;
+       
+    }
+
+}
+   
+@media (max-width:600px){
+    .t-box{
+        width: 100%;
+    }
+}
+
+    
+
+.travel-blog{
+    width: 80px 40px;
+    background: #f5f9ff;
+    text-align: center;
+}
+.travel-blog h2{
+    font-size: 42px;
+    font-weight: 800;
+    margin-bottom: 50px;
+    color: #1a1a1a;
+}
+.blog-cards{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+}
+.blog-card{
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.20);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.3s ease;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    
+}
+.blog-card img{
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 15px;
+}
+.card-content{
+    padding: 15px;
+    text-align: left;
+}
+.card-content p{
+    font-size: 16px;
+    color: #333;
+}
+.blog-card:hover{
+     transform: translateY(-2px);
+    box-shadow:0 10px 20px rgba(0, 123, 255, 0.4); ;
+}
+@media(max-width: 768px){
+    .blog-cards{
+        flex-direction: column;
+    }
+}
+@media(max-width:700){
+    .blog-card{
+        flex-direction: column;
+        align-items: center;
+    }
+    .blog-card img{
+        width: 100%;
+        height: 200px;
+        margin: 0;
+    }
+    .card-content{
+        text-align: center;
+        padding: 15px;
+    }
+}
+.site-footer{
+    background: #1687d3;
+    color: #fff;
+    padding: 60px 40px 30px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.footer-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+}
+.footer-column{
+    flex: 1 1 200px;
+    min-width: 180px;
+}
+.footer-column h3{
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+.footer-column p
+.footer-column ul li{
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #ccc;
+}
+.footer-column ul{
+    list-style: none;
+    padding: 0;
+}
+.footer-column ul li a{
+    text-decoration: none;
+    color: #ccc;
+    transition: 0.3s;
+}
+.footer-column ul li a:hover{
+    color: #01070f;
+}
+.social-icon a{
+    display: inline-block;
+    margin-left: 12px;
+    font-size: 18px;
+    color: #ccc;
+    transition: 0.3s;
+}
+.social-icon a:hover{
+    color: #000d13;
+}
+.footer-bottom{
+    text-align: center;
+    margin-top: 30px;
+    font-size: 14px;
+    color: #777;
+}
+@media(max-width:900px){
+    .footer-container{
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+    }
+    .footer-column{
+        text-align: center;
+    }
+    .social-icon a{
+        margin-right: 15px;
+    }
+}
